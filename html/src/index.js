@@ -402,3 +402,6 @@ fetch('/config')
         console.error("Failed to fetch config", err);
         connectTerminal(null);
     });
+
+// Disable right-click context menu for the web frontend
+document.addEventListener('contextmenu', event => event.preventDefault());
