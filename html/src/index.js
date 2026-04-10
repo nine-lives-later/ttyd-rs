@@ -208,7 +208,7 @@ function setupEvents() {
 
     term.attachCustomKeyEventHandler(event => {
         if (event.type !== 'keydown') {
-            return true;
+            return false;
         }
 
         // Ctrl+Shift+C to Copy
@@ -222,7 +222,7 @@ function setupEvents() {
                     console.error('[ttyd] Failed to copy to clipboard', err);
                 });
             }
-            return false;
+            return true;
         }
 
         // Ctrl+Shift+V to Paste
@@ -240,10 +240,10 @@ function setupEvents() {
             }).catch(err => {
                 console.error('[ttyd] Failed to read from clipboard', err);
             });
-            return false;
+            return true;
         }
 
-        return true;
+        return false;
     });
 
     // Help Modal logic
