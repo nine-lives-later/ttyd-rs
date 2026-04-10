@@ -78,3 +78,14 @@ pub async fn config(State(state): State<Arc<AppState>>) -> Json<Value> {
         "version": state.version,
     }))
 }
+
+pub async fn ghostty_vt_wasm() -> Response {
+    let mut res = include_bytes!("assets/ghostty-vt.wasm")
+        .as_slice()
+        .into_response();
+    res.headers_mut().insert(
+        axum::http::header::CONTENT_TYPE,
+        axum::http::HeaderValue::from_static("application/wasm"),
+    );
+    res
+}

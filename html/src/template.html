@@ -30,7 +30,7 @@
             src: url('/fonts/jetbrains-mono-bold-italic.woff2') format('woff2');
         }
     </style>
-    <style id="xterm-css">{{XTERM_CSS}}</style>
+    
     <style id="tailwind-css">{{TAILWIND_CSS}}</style>
     <style>
         /* additional custom styles */
@@ -68,13 +68,6 @@
             scrollbar-width: none;
         }
         
-        /* Override xterm.js hardcoded black background for the viewport */
-        .xterm .xterm-viewport {
-            background-color: #ffffff !important;
-        }
-        html.dark .xterm .xterm-viewport {
-            background-color: #000000 !important;
-        }
     </style>
 </head>
 <body class="bg-white dark:bg-black m-0 p-0 h-screen w-screen overflow-hidden flex flex-col font-mono text-gray-800 dark:text-gray-300 transition-colors duration-300">

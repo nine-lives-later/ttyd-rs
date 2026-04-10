@@ -30,10 +30,7 @@ esbuild.buildSync({
 });
 const appJs = fs.readFileSync(path.join(distDir, 'bundle.js'), 'utf-8');
 
-console.log('Reading XTerm CSS...');
-const xtermCss = fs.readFileSync(path.join(__dirname, 'node_modules', '@xterm', 'xterm', 'css', 'xterm.css'), 'utf-8');
-
-console.log('Copying JetBrains Mono Fonts...');
+console.log('Copying JetBrains Mono Fonts & WASM...');
 const font400Path = path.join(__dirname, 'node_modules', '@fontsource', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-400-normal.woff2');
 const font700Path = path.join(__dirname, 'node_modules', '@fontsource', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-700-normal.woff2');
 const font400ItalicPath = path.join(__dirname, 'node_modules', '@fontsource', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-400-italic.woff2');
@@ -44,10 +41,12 @@ fs.copyFileSync(font700Path, path.join(__dirname, '..', 'src', 'assets', 'jetbra
 fs.copyFileSync(font400ItalicPath, path.join(__dirname, '..', 'src', 'assets', 'jetbrains-mono-latin-400-italic.woff2'));
 fs.copyFileSync(font700ItalicPath, path.join(__dirname, '..', 'src', 'assets', 'jetbrains-mono-latin-700-italic.woff2'));
 
+const wasmPath = path.join(__dirname, 'node_modules', 'ghostty-web', 'dist', 'ghostty-vt.wasm');
+fs.copyFileSync(wasmPath, path.join(__dirname, '..', 'src', 'assets', 'ghostty-vt.wasm'));
+
 console.log('Injecting into template...');
 const template = fs.readFileSync(path.join(__dirname, 'src', 'template.html'), 'utf-8');
 const outputHtml = template
-    .split('{{XTERM_CSS}}').join(xtermCss)
     .split('{{TAILWIND_CSS}}').join(tailwindCss)
     .split('{{APP_JS}}').join(appJs);
 

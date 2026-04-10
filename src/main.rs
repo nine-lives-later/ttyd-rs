@@ -235,6 +235,7 @@ async fn main_internal(cli: Cli) -> anyhow::Result<()> {
                 get(assets_routes::font_bold_italic),
             )
             .route("/config", get(assets_routes::config))
+            .route("/ghostty-vt.wasm", get(assets_routes::ghostty_vt_wasm))
             .route("/ws", get(ws_handler::ws_handler))
             .with_state(state)
             .into_make_service_with_connect_info::<std::net::SocketAddr>();
